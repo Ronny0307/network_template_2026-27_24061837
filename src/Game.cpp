@@ -59,12 +59,15 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 		if (menubutton1->getGlobalBounds().contains(sf::Vector2f(event->position)))
 		{
 			std::cout << "Connect button pressed" << std::endl;
+			client = std::make_unique<Client>();
+			client->connect();
 		}
 		else if (menubutton2->getGlobalBounds().contains(sf::Vector2f(event->position)))
 		{
 			std::cout << "Host button pressed" << std::endl;
-			Server->init();
-			Server->run();
+			server = std::make_unique<Server>();
+			server->init();
+			server->run();
 		}
 	}
 
