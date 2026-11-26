@@ -1,5 +1,4 @@
 #include "Server.h"
-
 void Server::init()
 {
 	if (listener == nullptr)
@@ -32,6 +31,22 @@ void Server::run()
 
 void Server::listen(sf::TcpSocket& c_socket)
 {
+	bool continue_receiving = true;
+	char data[1028];
+	std::size_t received;
+	while (continue_receiving)
+	{
+		sf::Socket::Status status = c_socket.receive(data, 1028, received);
+		if (status == sf::Socket::Status::Disconnected)
+		{
+			std::cout << "Disconnected" << std::endl;
+			continue_receiving = false;
+		}
+		if (received < 1028) { data[received] = '\0'; }
+		relay(data, c_socket);
+		std::cout << reinterpret_cast<char*>(data) << std::endl;
+	}
+	c_socket.disconnect();
 }
 
 void Server::send(std::string buffer, sf::TcpSocket& c_socket)
@@ -40,5 +55,23 @@ void Server::send(std::string buffer, sf::TcpSocket& c_socket)
 
 void Server::input()
 {
+	std::lock_guard<std::mutex> lck(mutex);
+	for (std::unique_ptr<sf::TcpSocket>& connection : connections)
+	{
+		connection->send(reinterpret_cast<char*>(str.data()), str.length());
+	}
+}
+
+void Server::relay(std::string buffer, sf::TcpSocket& c_socket)
+{
+	char* message = reinterpret_cast<char*>(buffer.data());
+	std::lock_guard<std::mutex> lck(mutex);
+	for (std::unique_ptr<sf::TcpSocket>& connection : connections)
+	{
+		if (connection->getRemotePort()!=c_socket.getRemotePort())
+		{
+			connection->send(message, buffer.size());
+		}
+	}
 }
 
