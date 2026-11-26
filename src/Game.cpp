@@ -61,6 +61,7 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 			std::cout << "Connect button pressed" << std::endl;
 			client = std::make_unique<Client>();
 			client->connect();
+			client->run();
 			menu_active = Gamestate::GAME;
 		}
 		else if (menu_text2.getGlobalBounds().contains(sf::Vector2f(event->position)))
