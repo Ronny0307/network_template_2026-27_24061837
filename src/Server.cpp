@@ -1,3 +1,4 @@
+#include "Server.h"
 
 void Server::init()
 {
@@ -6,7 +7,7 @@ void Server::init()
 		listener = std::make_unique<sf::TcpListener>();
 
 	}
-	if (listener->listen(53000) != sf::Socket::Done)
+	if (listener->listen(53000) != sf::Socket::Status::Done)
 	{
 		std::cout << "Couldnt bind lisener to port 53000" << std::endl;
 	}
@@ -28,15 +29,16 @@ void Server::run()
 	}
 
 }
+
 void Server::listen(sf::TcpSocket& c_socket)
 {
-
 }
-void send(std::string buffer, sf::TcpSocket& c_socket);
+
+void Server::send(std::string buffer, sf::TcpSocket& c_socket)
 {
-
 }
-void input();
+
+void Server::input()
 {
-
 }
+

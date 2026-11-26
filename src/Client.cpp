@@ -1,3 +1,5 @@
+#include "Client.h"
+
 void Client::input()
 {
 	while (running)
@@ -14,7 +16,7 @@ void Client::input()
 void Client::run()
 {
 	running = true;
-	std::nullptr_t input_thread([&] {input(); });
+	std::thread input_thread([&] {input(); });
 	input_thread.detach();
 	while (running)
 	{
@@ -40,13 +42,14 @@ void Client::run()
 		}
 	}
 }
-void CLient::connect()
+
+void Client::connect()
 {
 	if (socket == nullptr)
 	{
 		socket = std::make_unique<sf::TcpSocket>();
 	}
-	if (socket->connect(*sf::IpAdress::fromString("127.0.0.1"), 53000) == sf::Socket::Status::Done)
+	if (socket->connect(*sf::IpAddress::fromString("127.0.0.1"), 53000) == sf::Socket::Status::Done)
 	{
 		std::cout << "You're connected" << std::endl;
 		connected = true;

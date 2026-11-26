@@ -1,4 +1,3 @@
-
 #include "Game.h"
 #include "Tile.h"
 
@@ -20,13 +19,14 @@ bool Game::init()
     board = std::make_shared<Board>(window);
     board->init();   
 	font.openFromFile("../Data/Fonts/OpenSans-Bold.ttf");
-	menu_text1.setString("Press 'C' to Connect to a game");
-	menu_text2.setString("Press 'H' to Host a game");
+	menu_text1.setString("Press to Connect to a game");
+	menu_text2.setString("Press to Host a game");
 	menu_text1.setFont(font);
 	menu_text2.setFont(font);
 	menu_text1.setPosition(sf::Vector2f(850,150));
 	menu_text2.setPosition(sf::Vector2f(850,250));
-	menu_active = MENU;
+	menu_active = Gamestate::MENU;
+
 
 	menubutton1_texture = new sf::Texture();
 	menubutton2_texture = new sf::Texture();
@@ -43,7 +43,7 @@ void Game::update(float dt)
 void Game::render()
 {
     board->render(); 
-	if (menu_active)
+	if (menu_active==Gamestate::MENU)
 	{
 		window.draw(menu_text1);
 		window.draw(menu_text2);
@@ -56,18 +56,20 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
     board->mouseButtonPressed(event);
 	if (menu_active==Gamestate::MENU)
 	{
-		if (menubutton1->getGlobalBounds().contains(sf::Vector2f(event->position)))
+		if (menu_text1.getGlobalBounds().contains(sf::Vector2f(event->position)))
 		{
 			std::cout << "Connect button pressed" << std::endl;
 			client = std::make_unique<Client>();
 			client->connect();
+			menu_active = Gamestate::GAME;
 		}
-		else if (menubutton2->getGlobalBounds().contains(sf::Vector2f(event->position)))
+		else if (menu_text2.getGlobalBounds().contains(sf::Vector2f(event->position)))
 		{
 			std::cout << "Host button pressed" << std::endl;
 			server = std::make_unique<Server>();
 			server->init();
 			server->run();
+			menu_active = Gamestate::GAME;
 		}
 	}
 
