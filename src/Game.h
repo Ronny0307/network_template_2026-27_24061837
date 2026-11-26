@@ -3,6 +3,10 @@
 
 #include <SFML/Graphics.hpp>
 #include "Board.h"
+#include "Server.h"
+#include "Client.h"
+
+#include <memory>
 
 
 class Game
@@ -25,6 +29,8 @@ class Game
 	sf::Text menu_text1{ font };
 	sf::Text menu_text2{ font };
 	std::shared_ptr<Board> board;
+	std::unique_ptr<Server> server;
+	std::unique_ptr<Client> client;
 
 
 	sf::Sprite* menubutton1;

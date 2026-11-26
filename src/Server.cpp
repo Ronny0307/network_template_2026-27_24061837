@@ -1,3 +1,4 @@
+
 void Server::init()
 {
 	if (listener == nullptr)
@@ -25,4 +26,17 @@ void Server::run()
 		std::cout << "Client connected @ " << c_sock.getRemotePort() << std::endl;
 
 	}
+
+}
+void Server::listen(sf::TcpSocket& c_socket)
+{
+
+}
+void send(std::string buffer, sf::TcpSocket& c_socket);
+{
+
+}
+void input();
+{
+
 }
