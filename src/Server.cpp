@@ -79,7 +79,9 @@ void Server::input()
 	std::cin.clear();
 	std::lock_guard<std::mutex> lck(mutex);
 	hip = "host " + std::to_string(listener->getLocalPort()) + ": ";
-	str = hip + str;
+	time_t timestamp;
+	time(&timestamp);
+	str = ctime(&timestamp) + hip + str;
 
 
 	for (std::unique_ptr<sf::TcpSocket>& connection : connections)

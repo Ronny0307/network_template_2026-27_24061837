@@ -7,7 +7,9 @@ void Client::input()
 		std::string str;
 		std::getline(std::cin, str);
 		std::cin.clear();
-		str = uip+str;
+		time_t timestamp;
+		time(&timestamp);
+		str = ctime(&timestamp) + uip + str;
 		if (connected)
 		{
 			socket->send(reinterpret_cast<char*>(str.data()), str.length());

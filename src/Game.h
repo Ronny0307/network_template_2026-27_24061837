@@ -31,6 +31,7 @@ class Game
 	std::shared_ptr<Board> board;
 	std::unique_ptr<Server> server;
 	std::unique_ptr<Client> client;
+	sf::Text chat{ font };
 
 
 	sf::Sprite* menubutton1;
