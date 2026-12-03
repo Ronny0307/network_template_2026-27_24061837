@@ -7,6 +7,7 @@ void Client::input()
 		std::string str;
 		std::getline(std::cin, str);
 		std::cin.clear();
+		str = uip+str;
 		if (connected)
 		{
 			socket->send(reinterpret_cast<char*>(str.data()), str.length());
@@ -53,6 +54,7 @@ void Client::connect()
 	{
 		std::cout << "You're connected" << std::endl;
 		connected = true;
+		uip = "user " + std::to_string(socket->getLocalPort()) + ": ";
 	}
 	else
 	{

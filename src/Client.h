@@ -11,6 +11,8 @@ public:
 	void run();
 	std::atomic<bool> running = false;
 	std::atomic<bool> connected = false;
+	std::string uip;
+
 private:
 	std::unique_ptr<sf::TcpSocket> socket;
 };

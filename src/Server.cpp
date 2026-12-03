@@ -4,11 +4,12 @@ void Server::init()
 	if (listener == nullptr)
 	{
 		listener = std::make_unique<sf::TcpListener>();
+		
 
 	}
 	if (listener->listen(53000) != sf::Socket::Status::Done)
 	{
-		std::cout << "Couldnt bind lisener to port 53000" << std::endl;
+		std::cout << "Couldnt bind listener to port 53000" << std::endl;
 	}
 }
 void Server::run()
@@ -77,6 +78,10 @@ void Server::input()
 	std::getline(std::cin, str);
 	std::cin.clear();
 	std::lock_guard<std::mutex> lck(mutex);
+	hip = "host " + std::to_string(listener->getLocalPort()) + ": ";
+	str = hip + str;
+
+
 	for (std::unique_ptr<sf::TcpSocket>& connection : connections)
 	{
 		connection->send(reinterpret_cast<char*>(str.data()), str.length());
